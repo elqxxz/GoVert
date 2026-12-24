@@ -4,7 +4,7 @@ $Repo = "elqxxz/GoVert"
 $InstallDir = "$env:LOCALAPPDATA\Programs\GoVert"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
-$DownloadUrl = "https://github.com"
+$DownloadUrl = "https://github.com/$Repo/releases/latest/download/GoVert.exe"
 $ExePath = "$InstallDir\GoVert.exe"
 
 Write-Host "Downloading latest release..." -ForegroundColor Cyan
