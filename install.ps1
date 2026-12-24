@@ -5,7 +5,7 @@ $InstallDir = "$env:LOCALAPPDATA\Programs\GoVert"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
 Write-Host "Fetching latest release info..." -ForegroundColor Cyan
-$ApiUrl = "https://github.com" + "/repos/$Repo/releases/latest"
+$ApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
 $Release = Invoke-RestMethod -Uri $ApiUrl
 $Asset = $Release.assets | Where-Object { $_.name -like "*.exe" } | Select-Object -First 1
 
