@@ -4,11 +4,18 @@ $Repo = "elqxxz/GoVert"
 $InstallDir = "$env:LOCALAPPDATA\Programs\GoVert"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
-$DownloadUrl = "https://github.com/$Repo/releases/latest/download/GoVert.exe"
-$ExePath = "$InstallDir\GoVert.exe"
+Write-Host "Fetching latest release info..." -ForegroundColor Cyan
+$ApiUrl = "https://github.com" + "/repos/$Repo/releases/latest"
+$Release = Invoke-RestMethod -Uri $ApiUrl
+$Asset = $Release.assets | Where-Object { $_.name -like "*.exe" } | Select-Object -First 1
 
-Write-Host "Downloading latest release..." -ForegroundColor Cyan
-Invoke-WebRequest -Uri $DownloadUrl -OutFile $ExePath
+if (-not $Asset) {
+    throw "В последнем релизе не найден .exe файл"
+}
+
+$ExePath = "$InstallDir\GoVert.exe"
+Write-Host "Downloading $($Asset.name)..." -ForegroundColor Cyan
+Invoke-WebRequest -Uri $Asset.browser_download_url -OutFile $ExePath
 
 $UserPath = [Environment]::GetEnvironmentVariable("Path", "User")
 if ($UserPath -notlike "*$InstallDir*") {
